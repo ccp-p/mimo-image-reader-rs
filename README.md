@@ -1,8 +1,8 @@
 # MiMo Image Reader MCP
 
 一个纯 Rust 的通用图片识别 MCP 服务。它保留了原 Python 项目的两个工具和
-MiMo 模型路由，但不再依赖 Claude Code，也可以直接通过 Cloudflare Tunnel 从
-其他设备访问。
+MiMo 模型路由，但不再依赖 Claude Code。完整的一键安装和 Codex MCP 接入步骤
+见 [INSTALL.md](./INSTALL.md)。
 
 ## 构建
 
@@ -58,7 +58,7 @@ $env:MIMO_API_KEY = "你的 MiMo API Key"
 }
 ```
 
-## HTTP MCP 和 Cloudflare Tunnel
+## HTTP MCP
 
 启动单端口服务：
 
@@ -66,28 +66,12 @@ $env:MIMO_API_KEY = "你的 MiMo API Key"
 .\target\release\mimo-image-reader-rs.exe serve --host 127.0.0.1 --port 8080
 ```
 
-快速创建临时公网隧道：
-
-```powershell
-cloudflared tunnel --url http://127.0.0.1:8080
-```
-
-Cloudflare 会输出一个 `https://...trycloudflare.com` 地址。MCP 地址是：
+启动后可用的地址是：
 
 ```text
-https://你的隧道地址/mcp
-```
-
-Anthropic 兼容代理地址是：
-
-```text
-https://你的隧道地址/v1/messages
-```
-
-健康检查：
-
-```text
-https://你的隧道地址/health
+MCP      http://127.0.0.1:8080/mcp
+健康检查 http://127.0.0.1:8080/health
+代理     http://127.0.0.1:8080/v1/messages
 ```
 
 ## MCP 工具
